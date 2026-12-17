@@ -1,0 +1,12 @@
+msfadmin
+password
+admin
+123456
+toor
+root
+letmein
+qwerty
+abc123
+test123
+senha
+12345678
