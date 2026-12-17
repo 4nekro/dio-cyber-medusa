@@ -48,7 +48,7 @@ medusa -h 192.168.56.20 -u admin -P wordlists/senhas.txt -M web-form \
   -m COOKIE:"security=low; PHPSESSID=<session_id>"
 ```
 
-O parâmetro `F=` diz ao Medusa qual texto aparece na resposta quando o login falha. É assim que a ferramenta distingue tentativa certa de errada num formulário web, já que não existe um código de erro HTTP próprio pra isso.
+O parâmetro F= diz ao Medusa qual texto aparece na resposta quando o login falha. É assim que a ferramenta distingue tentativa certa de errada num formulário web, já que não existe um código de erro HTTP próprio pra isso.
 
 ## 3. Enumeração e password spraying em SMB
 
@@ -64,16 +64,16 @@ Com a lista de usuários válidos em mãos, parti pra password spraying: em vez 
 medusa -h 192.168.56.20 -U wordlists/usuarios.txt -P wordlists/senhas.txt -M smbnt -t 1
 ```
 
-O `-t 1` limita a uma tentativa por vez. Num pentest de verdade é isso que separa password spraying de um ataque que derruba a conta de todo mundo por excesso de tentativas de login.
+O -t 1 limita a uma tentativa por vez. Num pentest de verdade é isso que separa password spraying de um ataque que derruba a conta de todo mundo por excesso de tentativas de login.
 
 ## O que ficou claro sobre defesa
 
 Depois de rodar os três ataques, deu pra entender na prática por que cada recomendação abaixo existe, e não é só uma lista genérica de boa prática.
 
-O ataque de FTP e o de SMB só funcionaram porque nada impedia tentativa repetida. Um `fail2ban` monitorando o log do vsftpd, ou uma política de bloqueio depois de 5 tentativas, já resolve a maior parte disso.
+O ataque de FTP e o de SMB só funcionaram porque nada impedia tentativa repetida. Um fail2ban monitorando o log do vsftpd, ou uma política de bloqueio depois de 5 tentativas, já resolve a maior parte disso.
 
 No formulário web o problema é parecido, o DVWA em nível "low" não tem nenhuma proteção. Qualquer aplicação real precisa de um atraso crescente entre tentativas falhas, ou um captcha depois de poucas tentativas.
 
-Tem também o caso mais óbvio de todos, que é a senha padrão. `msfadmin:msfadmin` é uma imagem de VM com credencial de fábrica que nunca foi trocada, e trocar essa credencial no primeiro acesso costuma ser o primeiro item de qualquer checklist de hardening.
+Tem também o caso mais óbvio de todos, que é a senha padrão. msfadmin:msfadmin é uma imagem de VM com credencial de fábrica que nunca foi trocada, e trocar essa credencial no primeiro acesso costuma ser o primeiro item de qualquer checklist de hardening.
 
 Mesmo com a senha certa em mãos, autenticação multifator invalida o ataque inteiro, porque o segundo fator não está na wordlist de ninguém. E separar os serviços internos do que precisa ficar exposto, com log de autenticação sendo monitorado, é o que acaba detectando o ataque mesmo quando ele não é bloqueado na hora.
